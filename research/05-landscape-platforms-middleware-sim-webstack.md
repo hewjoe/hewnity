@@ -1,5 +1,7 @@
 # 05. Landscape: Platforms, Middleware, MCU Protocols, Simulation and Web Stack (non-ROS)
 
+> Direction update, 2026-11-09: [HEW-ADR-0001](../docs/decisions/0001-ros2-first-integration.md) establishes first-class ROS 2 integration and heavy early reuse, with other platform and custom providers added incrementally. The custom-core recommendation below is historical. This survey remains useful for complementary capabilities and experiments; it does not select Hewnity's runtime, bus, or plugin mechanism.
+
 Research session 1 of the MyRobotLab replacement project. Date: 2026-10-17.
 This document surveys everything outside ROS 2 that could serve as the core, the bus, the microcontroller protocol, the simulator or the web stack. Version, date and license claims were checked against GitHub API metadata, PyPI and official pages on 2026-10-17; numbered citations point to the sources list at the end of the detailed report.
 

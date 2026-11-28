@@ -1,5 +1,7 @@
 # 04. Landscape: ROS 2 as the Platform (or as a Peripheral)
 
+> Direction update, 2026-11-09: this is historical research. Its recommendation to make ROS 2 an optional peripheral is superseded by [HEW-ADR-0001](../docs/decisions/0001-ros2-first-integration.md): ROS 2 is a first-class integration used heavily from the beginning. Integration mechanisms remain open for research; retain the assessments below as dated inputs, not current project policy.
+
 Research session 1 of the MyRobotLab replacement project. Date: 2026-10-17.
 This document assesses ROS 2 against the stated requirements. Every date and version claim in the detailed report was checked against primary sources on 2026-10-17 (ROS 2 release tables, REP 2000, OSRF Discourse, GitHub, ROS Index, gazebosim.org, foxglove.dev); the agent flagged two gaps inline (REP 2000 had no Lyrical section yet; no Pi boot-time benchmark exists).
 

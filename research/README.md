@@ -2,9 +2,13 @@
 
 Date: 2026-10-17. Author: produced with Claude Code for Joe Hewitt. Purpose: understand the current state of MyRobotLab, MrlComm and InMoov2, survey the 2026 landscape (ROS 2 and everything else), and frame the options for a modern Python-first robot platform that starts with the InMoov and extends to Spot Micro. Session 2 pulls these documents into context and writes the specification.
 
-This folder is untracked in the myrobotlab repo. Move it to the new project's repo when that exists.
+This research pack now lives in `hewnity/research/`. It is a dated source archive, not an approved implementation specification. Start with the [2026-11-08 review](../docs/planning/01-review.md) and [project charter](../docs/planning/02-charter-and-principles.md) for the broader Hewnity scope and proposed next steps. The original research below retains its historical framing and recommendations; version, latency, interoperability, and licensing claims need verification when they affect a decision.
 
-## How to use this pack in the next session
+**Direction update, 2026-11-09:** [HEW-ADR-0001](../docs/decisions/0001-ros2-first-integration.md) records the owner's confirmed intent: first-class ROS 2 compatibility and heavy early reuse, MyRobotLab as another candidate integration, and incremental custom capabilities for improvements or experimentation. This supersedes the archive's custom-core/ROS-as-peripheral recommendation and blanket Java exclusion. Plugin versus programmatic mapping remains open; archived defaults do not resolve that choice.
+
+## Historical next-session instructions
+
+Use the current planning documents and accepted direction first. The original session instructions below are retained for provenance; the ROS 2 posture is now resolved as described above.
 
 1. Read this README, then documents 07 and 08 first. They contain the synthesis, the recommended direction, the decisions to make, and the questions to answer.
 2. Read 01 to 06 as reference. Each starts with a "Key takeaways" section written for the spec session, followed by the detailed agent report with file-and-line citations (01 to 03) or URL citations (04 to 06).
@@ -25,7 +29,7 @@ Suggested opening prompt for session 2: "Read research/README.md, 07 and 08, the
 | [07-requirements-options-and-recommended-direction.md](07-requirements-options-and-recommended-direction.md) | Requirements R1 to R20, traceability matrix (MRL, ROS 2, custom), candidate architectures A to E, eight creative alternatives, recommended layered architecture, sixteen decisions with recommendations, phasing, parity checklist, risks | ~3,900 |
 | [08-open-questions-for-the-spec-session.md](08-open-questions-for-the-spec-session.md) | Forty-two questions grouped by hardware, platform, intelligence, calibration, operations, process and licensing, with defaults where reasonable and blocking ones marked | ~1,500 |
 
-## Headline conclusions
+## Historical headline conclusions
 
 - **MyRobotLab is in maintenance mode** (42 commits in 2025, 2 in 2026, three contributors). Its best ideas (self-describing services, peers, control/controller split, servo semantics, the ear-brain-mouth contract) are worth keeping as concepts; its threading, config, security and Python story are not.
 - **MrlComm is firmware plus a serial protocol, not a bus.** Its schema-generated codec and emulator and its on-MCU velocity ramps should be copied; its lack of CRC, stop-and-wait acks, dead heartbeat and AVR-only reach should not. Klipper's host-MCU protocol is the model to copy for a Teensy or Mega successor.

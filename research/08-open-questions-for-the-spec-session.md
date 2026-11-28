@@ -1,5 +1,7 @@
 # 08. Open Questions for the Specification Session
 
+> Direction update, 2026-11-09: the ROS 2 posture in question 10 is resolved by [HEW-ADR-0001](../docs/decisions/0001-ros2-first-integration.md): first-class compatibility and heavy early reuse, with MyRobotLab and custom capability integrations available. The remaining question is how to integrate them: plugins, programmatic mapping, a ROS-native application layer, or a combination. The historical defaults below do not override this direction; see the [current decision queue](../docs/planning/03-architecture-and-decisions.md).
+
 Research session 1 of the MyRobotLab replacement project. Date: 2026-10-17.
 These are the questions whose answers change the specification. Where a default is reasonable, it is stated so the spec session can proceed under that assumption if you do not answer. Questions are grouped; the ones marked **(blocking)** materially change the architecture.
 

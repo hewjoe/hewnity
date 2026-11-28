@@ -1,5 +1,7 @@
 # 07. Requirements, Options and Recommended Direction
 
+> Direction update, 2026-11-09: [HEW-ADR-0001](../docs/decisions/0001-ros2-first-integration.md) supersedes the custom-core/ROS-as-peripheral recommendation below. Hewnity will lean heavily on ROS 2 as a first-class integration, consider MyRobotLab as another provider, and permit incremental custom implementations and experiments. R1's blanket exclusion of Java no longer applies to an optional MyRobotLab integration. The requirements and choices below retain their historical wording; use the current planning documents for implementation direction.
+
 Research session 1 of the MyRobotLab replacement project. Date: 2026-10-17.
 This is the synthesis document. It restates the requirements, traces each one against MyRobotLab today, ROS 2 all-in, and a custom Python platform, lays out the candidate architectures, and ends with a recommended direction and the decisions the specification session has to make. Evidence for every claim is in documents 01 to 06.
 

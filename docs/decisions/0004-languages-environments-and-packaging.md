@@ -1,6 +1,6 @@
 # HEW-ADR-0004: Languages, environments, and packaging
 
-Date: 2026-11-28. Status: accepted by the owner on 2026-11-28. It closes HEW-D5 and selects the ROS 2 distribution. Validation: the `uv` workspace, `justfile`, lint, type, and test checks exist and pass on macOS and in CI. The pixi and Docker environments have not been built, and security scanning is not set up. See the verification notes at the end.
+Date: 2026-11-28. Status: accepted by the owner on 2026-11-28. It closes HEW-D5 and selects the ROS 2 distribution. Validation: the `uv` workspace, `justfile`, lint, type, and test checks exist and pass on macOS and in CI. Security scanning runs in CI. The pixi and Docker environments have not been built. See the verification notes at the end.
 
 ## Context
 
@@ -71,3 +71,8 @@ Added after acceptance. These record what was checked and when; they do not chan
 
 - **2026-11-29, CI.** The workflow ran on GitHub for the first time and passed. It covers the pure-Python packages only.
 - **2026-11-29, RoboStack channel listing.** `pixi search` on the `robostack-jazzy` channel for `osx-arm64` lists `ros2_control` 4.50.0, `ros2_controllers` 4.43.1 (including the joint trajectory controller and joint state broadcaster), `rosbag2` 0.26.11 with MCAP storage, `twist_mux`, `xacro`, and `navigation2`. Mock hardware ships inside `hardware_interface`, which is listed. `joint_state_topic_hardware_interface` is **not** listed; the older `topic_based_ros2_control` 0.3.0 is. This is a listing, not a run: no pixi environment has been built yet, so items 1 to 3 above stay open until the ROS 2 provider lane reports.
+- **2026-11-29, security scanning.** The `security` workflow runs gitleaks, osv-scanner, and CodeQL (Python and workflow files) on every pull request, on pushes to `main`, and weekly. Dependabot is configured for `uv` and GitHub Actions. Three differences from the table above:
+  - gitleaks runs as the MIT-licensed command-line tool, downloaded at a pinned version and checked against its published SHA-256. The gitleaks GitHub Action has its own end-user licence, so it is not used.
+  - There is no pre-commit hook yet, because gitleaks is not installed on the development machine.
+  - GitHub's own secret scanning and push protection were already on, because the repository is public.
+- **2026-11-29, first scans, run locally in containers.** gitleaks 8.30.1 over the history on `main` reported one finding, a reference-list line in `research/05` that names a public repository. It is recorded in `.gitleaksignore`. osv-scanner 2.7.1 found no known vulnerability in the 18 packages in `uv.lock`.

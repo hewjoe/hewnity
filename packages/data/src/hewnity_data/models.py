@@ -14,6 +14,7 @@ from hewnity_contracts import (
     PrincipalId,
     RobotId,
     Target,
+    Unit,
     ValueKind,
 )
 from pydantic import AwareDatetime, Field
@@ -93,3 +94,27 @@ class Episode(Contract):
         description="The time of the operation's first event, on the provider's clock."
     )
     duration_s: float = Field(description="From the first event to the terminal event.")
+
+
+class Frame(Contract):
+    """One row of a frame table. Each tuple is in the order of the table's `joints`."""
+
+    index: int
+    t_s: float = Field(description="Seconds since the episode's `t_start`.")
+    commanded: tuple[float | None, ...]
+    commanded_kind: tuple[ValueKind, ...]
+    observed: tuple[float | None, ...]
+    observed_kind: tuple[ValueKind, ...]
+    observed_age_s: tuple[float | None, ...] = Field(
+        description="How old each observed value was at the frame time."
+    )
+
+
+class FrameTable(Contract):
+    """Joint positions for one episode at a fixed rate, commanded and observed side by side."""
+
+    episode_id: UUID
+    rate_hz: float
+    unit: Unit
+    joints: tuple[JointName, ...]
+    frames: tuple[Frame, ...]

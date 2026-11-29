@@ -4,6 +4,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import IO
+from uuid import UUID
 
 from hewnity_contracts import (
     Observation,
@@ -16,7 +17,8 @@ from mcap.records import Channel, McapRecord, Message, Metadata, Schema
 from mcap.stream_reader import StreamReader
 from pydantic import ValidationError
 
-from .episodes import index_episodes
+from .episodes import histories, index_episodes
+from .frames import build_frames
 from .gate import claims_measurement
 from .layout import (
     EVENT_SCHEMA,
@@ -28,7 +30,7 @@ from .layout import (
     REFUSALS_METADATA,
     REQUEST_SCHEMA,
 )
-from .models import Episode, RecordingInfo, Refusal, Sample
+from .models import Episode, FrameTable, RecordingInfo, Refusal, Sample
 
 
 @dataclass(frozen=True)
@@ -55,6 +57,14 @@ class Recording:
         if self.info is None:
             return ()
         return index_episodes(self.info, self.requests, self.events)
+
+    def frames(self, episode_id: UUID, *, rate_hz: float) -> FrameTable:
+        """The frame table of one episode at the given rate. See `hewnity_data.frames`."""
+        request = next((r for r in self.requests if r.operation_id == episode_id), None)
+        if request is None:
+            raise KeyError(f"no episode {episode_id}")
+        history = histories(self.events).get(episode_id, [])
+        return build_frames(request, history, self.samples, rate_hz=rate_hz)
 
 
 def read_recording(source: str | Path | IO[bytes]) -> Recording:

@@ -2,6 +2,8 @@
 
 Date: 2026-11-08. Updated: 2026-11-09 for the [accepted ROS 2 integration direction](../decisions/0001-ros2-first-integration.md). Status: proposed milestones and validation plan; no hardware or performance results are claimed.
 
+**Direction update, 2026-11-28:** [HEW-ADR-0002](../decisions/0002-development-model-and-priorities.md) changes how the milestones run. M0 to M2 remain the serial hardware path, with every gate below. Software lanes run in parallel against shared contracts and virtual targets. The agent surface and the data plane, described under M4, start in the first software wave on virtual targets only, and M3's simulated mobile experiment may run alongside M1. An agent's authority over hardware still waits for the M4 conditions.
+
 The first outcome, selected by the owner, is reliable control of one InMoov part. Later robots include Spot Micro, small indoor rovers, and RC cars on private land. Dates and effort estimates remain open until available time, hardware, and the first part are established.
 
 ROS 2 is part of the first software milestone. Reuse existing platform capabilities to reach the outcome, with MyRobotLab as another candidate integration and custom code available for improvements or experiments. Keep the current working provider available while validating replacements; integration architecture is researched through the same small slice.
@@ -39,7 +41,7 @@ Define accepted/running/terminal semantics, cancellation, ownership, stale state
 
 ## M1: demonstrate the complete software path
 
-Implement a thin Hewnity application with validated configuration, a small CLI, supervision mapped to the selected execution layer, and structured diagnostics. Exercise a real ROS 2 integration against a virtual or simulated target. Keep a small test double for isolated fault and provider-substitution tests. Defer an additional Hewnity message bus, a general plugin framework, full UI, LLM, and physics model until needed; ROS 2 itself is part of this milestone.
+Implement a thin Hewnity application with validated configuration, a small CLI, supervision mapped to the selected execution layer, and structured diagnostics. Exercise a real ROS 2 integration against a virtual or simulated target. Keep a small test double for isolated fault and provider-substitution tests. Defer an additional Hewnity message bus, a general plugin framework, and a physics model until needed; ROS 2 itself is part of this milestone. The operator UI and the agent surface are built in parallel lanes on virtual targets (HEW-ADR-0002) and are not part of this milestone's exit.
 
 Acceptance scenarios:
 
@@ -96,7 +98,7 @@ Priority indicates when evidence is needed, not a numerical probability estimate
 | HEW-RK3 | Universal torque-off or retreat causes a fall or worsens a jam | Analyze the selected mechanism and validate its response; separate routine cancel, fault stop, and emergency stop | Every new hardware profile |
 | HEW-RK4 | Stale, duplicate, or competing commands cause unexpected movement | Single resource ownership, session invalidation, bounded validity, deduplication, and cancel/restart fault tests | M1/M2; ambiguous physical outcomes remain explicitly unknown |
 | HEW-RK5 | Simulation creates false confidence | Version the actual model/calibration, test conversion, document sensing gaps, and retain local constraints and hardware tests | Before using sim to authorize a capability; external obstacles can change |
-| HEW-RK6 | Building a general platform delays a usable robot | One active slice; defer bus/UI/plugin infrastructure until needed; preserve a runnable demo after each change | Every milestone review |
+| HEW-RK6 | Building a general platform delays a usable robot | One active hardware slice; a golden-path demo that every software lane keeps passing; a cap on concurrent lanes set by the owner's review capacity (HEW-ADR-0002) | Every milestone review |
 | HEW-RK7 | InMoov-specific abstractions create a rewrite for rovers/Spot Micro | Distinguish capability families and physical topology; run the simulated mobile experiment | M3 before stabilizing a public SDK |
 | HEW-RK8 | Privacy rules leak to bystanders or providers | Explicit consent/recipient/channel policy; restrict unknown listeners; egress checks before every provider call; adversarial synthetic cases | Before household recording or cloud use |
 | HEW-RK9 | Multi-store memory diverges or resurrects deleted data | Per-destination idempotency/status, retry suppression, derived-data invalidation, restore procedure, and deletion tests | Before durable personal memory; backup retention limits must be explicit |

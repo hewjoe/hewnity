@@ -1,6 +1,6 @@
 # Charter and principles
 
-Date: 2026-11-08. Updated: 2026-11-09. Status: confirmed owner direction with proposed engineering principles and acceptance targets.
+Date: 2026-11-08. Updated: 2026-11-09 and 2026-11-28. Status: confirmed owner direction with proposed engineering principles and acceptance targets.
 
 ## Purpose
 
@@ -14,7 +14,9 @@ Hewnity should make it practical to build, operate, understand, and improve seve
 
 These robot families, the first priority, and `hewnity` as the destination for new work were confirmed by the owner on 2026-11-08. Learning and intuitive interaction are also documented in the earlier [memory vision](../../../inmoov-memory/knowledge/wiki/overview/vision.md); retain them as proposed values for the broader platform.
 
-On 2026-11-09, the owner confirmed **ROS 2 compatibility and heavy early reuse of ROS 2 as a first-class integration**, with room for MyRobotLab and custom capability providers. Custom work may be justified by performance, functionality, or a desire to experiment. Incremental upgrades should preserve ongoing use and validation with minimal interruption. [HEW-ADR-0001](../decisions/0001-ros2-first-integration.md) records this direction; the plugin-versus-programmatic-interface choice remains open.
+On 2026-11-09, the owner confirmed **ROS 2 compatibility and heavy early reuse of ROS 2 as a first-class integration**, with room for MyRobotLab and custom capability providers. Custom work may be justified by performance, functionality, or a desire to experiment. Incremental upgrades should preserve ongoing use and validation with minimal interruption. [HEW-ADR-0001](../decisions/0001-ros2-first-integration.md) records this direction.
+
+On 2026-11-28, the owner approved [HEW-ADR-0002](../decisions/0002-development-model-and-priorities.md): build from the outside in, make every surface AI-native, run software lanes in parallel, record by default, and use Python by default with TypeScript on Node for front ends and Rust for low-level components. [HEW-ADR-0003](../decisions/0003-runtime-shape-and-integration-mechanism.md) settles the integration mechanism.
 
 ## People and outcomes
 
@@ -80,7 +82,7 @@ Use a short cycle: select a use case → describe success and failure → record
 
 For each capability, examine existing ROS 2 and other relevant platform implementations before committing to a rewrite. Keep experiments runnable beside the working baseline using simulation, isolated resources, or recorded inputs. Promote a replacement through contract checks and a controlled switch; uninterrupted active motion is not an assumed upgrade capability.
 
-Keep one active implementation milestone. Maintain a small backlog of assumptions to test. Review technical risks at each milestone; revise the plan when measurements contradict it. Timebox research spikes by question and exit artifact rather than accumulating more comparative surveys.
+Keep one active hardware milestone. Software lanes run in parallel against shared contracts and virtual targets, as HEW-ADR-0002 sets out. Maintain a small backlog of assumptions to test. Review technical risks at each milestone; revise the plan when measurements contradict it. Timebox research spikes by question and exit artifact rather than accumulating more comparative surveys.
 
 Tests should protect behavior and boundaries: action ownership, cancellation races, reconnect, schema compatibility, unavailable services, and privacy. Avoid tests that only repeat implementation details. Virtual tests run routinely; hardware tests are a separate, explicitly prepared step with the robot's conditions recorded.
 

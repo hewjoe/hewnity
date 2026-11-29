@@ -1,0 +1,173 @@
+{
+  "contract_version": "0.1.0",
+  "metrics": [
+    {
+      "cadence": "frame",
+      "description": "Position sent to the joint.",
+      "labels": [
+        "robot_id",
+        "joint"
+      ],
+      "name": "joint.position.commanded",
+      "period_s": null,
+      "privacy": "none",
+      "source": "provider",
+      "tier": "telemetry",
+      "unit": "rad"
+    },
+    {
+      "cadence": "frame",
+      "description": "Joint position, with its value kind.",
+      "labels": [
+        "robot_id",
+        "joint"
+      ],
+      "name": "joint.position.observed",
+      "period_s": null,
+      "privacy": "none",
+      "source": "provider",
+      "tier": "telemetry",
+      "unit": "rad"
+    },
+    {
+      "cadence": "frame",
+      "description": "Joint velocity, with its value kind.",
+      "labels": [
+        "robot_id",
+        "joint"
+      ],
+      "name": "joint.velocity.observed",
+      "period_s": null,
+      "privacy": "none",
+      "source": "provider",
+      "tier": "telemetry",
+      "unit": "rad/s"
+    },
+    {
+      "cadence": "frame",
+      "description": "Motor current, where the hardware reports it.",
+      "labels": [
+        "robot_id",
+        "joint"
+      ],
+      "name": "joint.current",
+      "period_s": null,
+      "privacy": "none",
+      "source": "provider",
+      "tier": "telemetry",
+      "unit": "A"
+    },
+    {
+      "cadence": "frame",
+      "description": "Motor temperature, where reported.",
+      "labels": [
+        "robot_id",
+        "joint"
+      ],
+      "name": "joint.temperature",
+      "period_s": null,
+      "privacy": "none",
+      "source": "provider",
+      "tier": "telemetry",
+      "unit": "degC"
+    },
+    {
+      "cadence": "frame",
+      "description": "Voltage of a power domain, where it is sensed.",
+      "labels": [
+        "robot_id",
+        "power_domain"
+      ],
+      "name": "power.rail.voltage",
+      "period_s": null,
+      "privacy": "none",
+      "source": "provider",
+      "tier": "telemetry",
+      "unit": "V"
+    },
+    {
+      "cadence": "frame",
+      "description": "Time one control cycle took.",
+      "labels": [
+        "robot_id"
+      ],
+      "name": "control.loop.duration",
+      "period_s": null,
+      "privacy": "none",
+      "source": "provider",
+      "tier": "telemetry",
+      "unit": "s"
+    },
+    {
+      "cadence": "periodic",
+      "description": "Share of CPU in use on the robot's computer.",
+      "labels": [
+        "host"
+      ],
+      "name": "host.cpu.utilization",
+      "period_s": 1.0,
+      "privacy": "none",
+      "source": "host",
+      "tier": "telemetry",
+      "unit": "1"
+    },
+    {
+      "cadence": "periodic",
+      "description": "Memory in use on the robot's computer.",
+      "labels": [
+        "host"
+      ],
+      "name": "host.memory.used",
+      "period_s": 1.0,
+      "privacy": "none",
+      "source": "host",
+      "tier": "telemetry",
+      "unit": "By"
+    },
+    {
+      "cadence": "event",
+      "description": "Operations by capability, principal kind, and final state.",
+      "labels": [
+        "robot_id",
+        "capability",
+        "principal_kind",
+        "state"
+      ],
+      "name": "operation.count",
+      "period_s": null,
+      "privacy": "operational",
+      "source": "supervisor",
+      "tier": "operations",
+      "unit": "count"
+    },
+    {
+      "cadence": "event",
+      "description": "Time from acceptance to the terminal state.",
+      "labels": [
+        "robot_id",
+        "capability",
+        "state"
+      ],
+      "name": "operation.duration",
+      "period_s": null,
+      "privacy": "operational",
+      "source": "supervisor",
+      "tier": "operations",
+      "unit": "s"
+    },
+    {
+      "cadence": "event",
+      "description": "Samples the recorder dropped to stay inside its budget.",
+      "labels": [
+        "robot_id",
+        "tier"
+      ],
+      "name": "recorder.dropped.count",
+      "period_s": null,
+      "privacy": "none",
+      "source": "recorder",
+      "tier": "operations",
+      "unit": "count"
+    }
+  ]
+}

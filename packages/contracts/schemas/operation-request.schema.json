@@ -1,0 +1,240 @@
+{
+  "$defs": {
+    "JointMoveArgs": {
+      "additionalProperties": false,
+      "description": "Move joints to absolute positions.",
+      "properties": {
+        "max_speed": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Speed cap in radians per second. The provider applies its own limit too.",
+          "title": "Max Speed"
+        },
+        "targets": {
+          "description": "Target position for each joint, in radians.",
+          "minProperties": 1,
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_]{0,62}\\.[A-Za-z][A-Za-z0-9_]{0,62}$": {
+              "type": "number"
+            }
+          },
+          "title": "Targets",
+          "type": "object"
+        }
+      },
+      "required": [
+        "targets"
+      ],
+      "title": "JointMoveArgs",
+      "type": "object"
+    },
+    "JointMoveRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "$ref": "#/$defs/JointMoveArgs"
+        },
+        "capability": {
+          "const": "joint.move",
+          "default": "joint.move",
+          "title": "Capability",
+          "type": "string"
+        },
+        "issued_at": {
+          "format": "date-time",
+          "title": "Issued At",
+          "type": "string"
+        },
+        "operation_id": {
+          "description": "Also the ROS 2 goal ID. Resubmitting the same ID never executes twice.",
+          "format": "uuid",
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "principal": {
+          "pattern": "^(operator|agent|teleop|system):[a-z0-9][a-z0-9_-]{0,62}$",
+          "title": "Principal",
+          "type": "string"
+        },
+        "robot_id": {
+          "pattern": "^[a-z][a-z0-9-]{0,62}$",
+          "title": "Robot Id",
+          "type": "string"
+        },
+        "task": {
+          "default": "",
+          "description": "What this is for, in words. Becomes episode text.",
+          "title": "Task",
+          "type": "string"
+        },
+        "trace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trace Id"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Execution must not begin after this time.",
+          "title": "Valid Until"
+        }
+      },
+      "required": [
+        "robot_id",
+        "principal",
+        "issued_at",
+        "args"
+      ],
+      "title": "JointMoveRequest",
+      "type": "object"
+    },
+    "NavigateToArgs": {
+      "additionalProperties": false,
+      "description": "Drive a mobile base to a pose.",
+      "properties": {
+        "frame": {
+          "default": "map",
+          "description": "Coordinate frame of the pose.",
+          "minLength": 1,
+          "title": "Frame",
+          "type": "string"
+        },
+        "x": {
+          "description": "Metres.",
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "description": "Metres.",
+          "title": "Y",
+          "type": "number"
+        },
+        "yaw": {
+          "description": "Heading in radians.",
+          "title": "Yaw",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "yaw"
+      ],
+      "title": "NavigateToArgs",
+      "type": "object"
+    },
+    "NavigateToRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "$ref": "#/$defs/NavigateToArgs"
+        },
+        "capability": {
+          "const": "navigation.go_to",
+          "default": "navigation.go_to",
+          "title": "Capability",
+          "type": "string"
+        },
+        "issued_at": {
+          "format": "date-time",
+          "title": "Issued At",
+          "type": "string"
+        },
+        "operation_id": {
+          "description": "Also the ROS 2 goal ID. Resubmitting the same ID never executes twice.",
+          "format": "uuid",
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "principal": {
+          "pattern": "^(operator|agent|teleop|system):[a-z0-9][a-z0-9_-]{0,62}$",
+          "title": "Principal",
+          "type": "string"
+        },
+        "robot_id": {
+          "pattern": "^[a-z][a-z0-9-]{0,62}$",
+          "title": "Robot Id",
+          "type": "string"
+        },
+        "task": {
+          "default": "",
+          "description": "What this is for, in words. Becomes episode text.",
+          "title": "Task",
+          "type": "string"
+        },
+        "trace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trace Id"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Execution must not begin after this time.",
+          "title": "Valid Until"
+        }
+      },
+      "required": [
+        "robot_id",
+        "principal",
+        "issued_at",
+        "args"
+      ],
+      "title": "NavigateToRequest",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "joint.move": "#/$defs/JointMoveRequest",
+      "navigation.go_to": "#/$defs/NavigateToRequest"
+    },
+    "propertyName": "capability"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/JointMoveRequest"
+    },
+    {
+      "$ref": "#/$defs/NavigateToRequest"
+    }
+  ]
+}

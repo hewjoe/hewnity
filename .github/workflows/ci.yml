@@ -1,0 +1,37 @@
+# Not yet run: the repository has no GitHub remote. Treat it as untested until the first run passes.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - run: uv sync --locked
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Types
+        run: uv run pyright
+      - name: Lane boundaries
+        run: uv run python tools/check_boundaries.py
+      - name: Published schemas
+        run: uv run python -m hewnity_contracts.export --check packages/contracts/schemas
+      - name: Tests
+        run: uv run pytest

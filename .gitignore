@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# ROS and pixi
+.pixi/
+build/
+install/
+log/
+
+# Node
+node_modules/
+
+# Rust
+target/
+
+# Recordings and local data never enter the repo
+recordings/
+*.mcap
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store

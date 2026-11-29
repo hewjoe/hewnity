@@ -1,0 +1,11 @@
+# The rover profile from docs/planning/05-interface-sketches.md.
+schema: hewnity.profile/v0
+robot: {id: rover-1, family: diffdrive-rover}
+compose:
+  - family://diffdrive-rover/assemblies/base
+  - family://common/sensors/lidar-2d
+capabilities:
+  base.drive:       ros2.twist_mux
+  navigation.go_to: ros2.nav2
+targets:
+  sim: {world: family://diffdrive-rover/worlds/apartment.sdf}

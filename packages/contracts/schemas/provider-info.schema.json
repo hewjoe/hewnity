@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "Target": {
+      "description": "What a profile runs against (HEW-ADR-0007).",
+      "enum": [
+        "fake",
+        "mock",
+        "sim",
+        "hardware",
+        "replay"
+      ],
+      "title": "Target",
+      "type": "string"
+    },
+    "ValueKind": {
+      "description": "What a value is. The same words appear in every surface and recording.",
+      "enum": [
+        "measured",
+        "commanded",
+        "estimated",
+        "simulated",
+        "unknown"
+      ],
+      "title": "ValueKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "capabilities": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+        "type": "string"
+      },
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "position_evidence": {
+      "$ref": "#/$defs/ValueKind"
+    },
+    "robot_id": {
+      "pattern": "^[a-z][a-z0-9-]{0,62}$",
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "target": {
+      "$ref": "#/$defs/Target"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "target",
+    "robot_id",
+    "capabilities",
+    "position_evidence"
+  ],
+  "title": "ProviderInfo",
+  "type": "object"
+}

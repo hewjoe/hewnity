@@ -1,0 +1,84 @@
+{
+  "capabilities": {
+    "joint.move": {
+      "args": {
+        "additionalProperties": false,
+        "description": "Move joints to absolute positions.",
+        "properties": {
+          "max_speed": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Speed cap in radians per second. The provider applies its own limit too.",
+            "title": "Max Speed"
+          },
+          "targets": {
+            "description": "Target position for each joint, in radians.",
+            "minProperties": 1,
+            "patternProperties": {
+              "^[A-Za-z][A-Za-z0-9_]{0,62}\\.[A-Za-z][A-Za-z0-9_]{0,62}$": {
+                "type": "number"
+              }
+            },
+            "title": "Targets",
+            "type": "object"
+          }
+        },
+        "required": [
+          "targets"
+        ],
+        "title": "JointMoveArgs",
+        "type": "object"
+      },
+      "default_safety_class": "preflight",
+      "summary": "Move one or more joints to absolute positions."
+    },
+    "navigation.go_to": {
+      "args": {
+        "additionalProperties": false,
+        "description": "Drive a mobile base to a pose.",
+        "properties": {
+          "frame": {
+            "default": "map",
+            "description": "Coordinate frame of the pose.",
+            "minLength": 1,
+            "title": "Frame",
+            "type": "string"
+          },
+          "x": {
+            "description": "Metres.",
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "description": "Metres.",
+            "title": "Y",
+            "type": "number"
+          },
+          "yaw": {
+            "description": "Heading in radians.",
+            "title": "Yaw",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "yaw"
+        ],
+        "title": "NavigateToArgs",
+        "type": "object"
+      },
+      "default_safety_class": "preflight",
+      "summary": "Drive a mobile base to a pose."
+    }
+  },
+  "contract_version": "0.1.0"
+}

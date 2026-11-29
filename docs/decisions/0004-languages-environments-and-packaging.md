@@ -1,0 +1,66 @@
+# HEW-ADR-0004: Languages, environments, and packaging
+
+Date: 2026-11-28. Status: accepted by the owner on 2026-11-28. It closes HEW-D5 and selects the ROS 2 distribution. Validation: the `uv` workspace, `justfile`, lint, type, and test checks exist and pass on macOS. The pixi and Docker environments have not been built, the CI workflow has never run, and security scanning is not set up.
+
+## Context
+
+The owner's language policy is in [HEW-ADR-0002](0002-development-model-and-priorities.md): Python by default, TypeScript on Node for front ends, Rust for low-level or high-performance components. Packaging is to be chosen per component.
+
+Facts that constrain the choice:
+
+- Development happens on macOS on Apple silicon. The robot's computer is not chosen yet.
+- ROS 2 Jazzy is supported to May 2029 on Ubuntu 24.04 with Python 3.12. Lyrical, released 2026-05-22, needs Ubuntu 26.04 and Python 3.14 ([research 04](../../research/04-landscape-ros2-assessment.md)).
+- RoboStack publishes ROS 2 as conda packages for macOS arm64 and Linux arm64, installed with pixi ([RoboStack](https://robostack.github.io/GettingStarted.html)). On 2026-11-28 its Jazzy channel had macOS arm64 builds of Nav2. I did not confirm macOS builds of ros2_control, or any Lyrical coverage.
+- The sibling `inmoov-memory` repo already uses Python 3.12, `uv`, `ruff`, `pytest`, and `just`.
+
+## Decision
+
+Use ROS 2 **Jazzy** and Python **3.12** everywhere.
+
+| Component | Environment | Why |
+|---|---|---|
+| Pure-Python packages | A `uv` workspace: one `pyproject.toml` per package, one lockfile | Fast and hermetic, with no ROS installation |
+| Packages that import ROS 2, on a development machine | `pixi` with the `robostack-jazzy` channel, installing the same packages in editable mode | Runs ROS 2 natively on macOS and Linux |
+| CI and the robot | Docker images built on the official `ros:jazzy` image | Ubuntu 24.04 is the Tier 1 platform; CI matches the robot |
+| Front end | Node LTS pinned in `.nvmrc`, TypeScript, `npm` | Matches the owner's tools |
+| Rust | A cargo workspace under `crates/`, toolchain pinned in `rust-toolchain.toml`, `maturin` and PyO3 when Python calls a crate | Standard Rust practice |
+| Task entry point | One `justfile`, used by people, agents, and CI alike | One place to find commands; matches `inmoov-memory` |
+
+Checks, per language:
+
+| Language | Lint and format | Types | Tests |
+|---|---|---|---|
+| Python | `ruff` | `pyright` | `pytest` |
+| TypeScript | `eslint` | `tsc` | `vitest` |
+| Rust | `clippy`, `rustfmt` | compiler | `cargo test` |
+
+Security scanning:
+
+| Concern | Tool |
+|---|---|
+| Secrets | `gitleaks` in CI and pre-commit; GitHub secret scanning with push protection once the remote exists |
+| Vulnerable dependencies | `osv-scanner` over `uv.lock`, `package-lock.json`, and `Cargo.lock`; Dependabot for update pull requests |
+| Static analysis | `ruff` security rules; CodeQL if the repository's plan includes code scanning |
+| Workflows | Actions pinned by commit SHA; per-job `permissions`; no secrets exposed to pull requests from forks |
+| Container images | Scan when the first image is published |
+
+## Alternatives
+
+| Alternative | Strength | Why not now |
+|---|---|---|
+| Nix for everything | One tool, the strongest reproducibility, and the owner knows it | ROS 2 under Nix on macOS was not evaluated; pixi has confirmed macOS ROS packages. Nix stays a candidate for the robot's host image and for a single development shell |
+| Docker for all development | Tier 1 platform everywhere | On macOS it runs in a Linux VM: slower file access, awkward USB serial and simulator windows |
+| Lyrical | Supported to 2031; `rclpy.AsyncNode` lowers CPU use | Needs Ubuntu 26.04 and Python 3.14; macOS packages unconfirmed |
+| pixi for every package | One environment tool | Ties the pure-Python lanes to conda for no gain |
+
+## To verify in the scaffold task
+
+1. RoboStack Jazzy on macOS arm64 provides `ros2_control`, `ros2_controllers`, `joint_state_topic_hardware_interface`, and `rosbag2` with MCAP storage.
+2. RoboStack Jazzy uses Python 3.12.
+3. Whether Gazebo is usable on macOS under RoboStack. Research 04 found one report that it is weaker there.
+
+If item 1 fails for a package the first slice needs, the ROS lanes fall back to Docker.
+
+## Revisit
+
+Revisit when the robot's computer and operating system are chosen, when Lyrical's macOS coverage is confirmed, or after a Nix spike if the owner wants one.

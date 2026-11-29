@@ -1,0 +1,401 @@
+{
+  "$defs": {
+    "AgentConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "tools": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+            "type": "string"
+          },
+          "title": "Tools",
+          "type": "array"
+        }
+      },
+      "title": "AgentConfig",
+      "type": "object"
+    },
+    "ApiConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "bind": {
+          "default": "127.0.0.1:8640",
+          "title": "Bind",
+          "type": "string"
+        }
+      },
+      "title": "ApiConfig",
+      "type": "object"
+    },
+    "ControllerWiring": {
+      "additionalProperties": false,
+      "properties": {
+        "driver": {
+          "title": "Driver",
+          "type": "string"
+        },
+        "port": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Port"
+        }
+      },
+      "required": [
+        "driver"
+      ],
+      "title": "ControllerWiring",
+      "type": "object"
+    },
+    "JointWiring": {
+      "additionalProperties": false,
+      "properties": {
+        "controller": {
+          "title": "Controller",
+          "type": "string"
+        },
+        "pin": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pin"
+        },
+        "power": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Power"
+        }
+      },
+      "required": [
+        "controller"
+      ],
+      "title": "JointWiring",
+      "type": "object"
+    },
+    "PowerDomain": {
+      "additionalProperties": false,
+      "properties": {
+        "sensed": {
+          "default": false,
+          "title": "Sensed",
+          "type": "boolean"
+        },
+        "switch": {
+          "default": "manual",
+          "enum": [
+            "manual",
+            "relay",
+            "none"
+          ],
+          "title": "Switch",
+          "type": "string"
+        }
+      },
+      "title": "PowerDomain",
+      "type": "object"
+    },
+    "RecorderConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "media": {
+          "default": false,
+          "title": "Media",
+          "type": "boolean"
+        },
+        "telemetry": {
+          "$ref": "#/$defs/TelemetryConfig",
+          "default": {
+            "ring": "10m"
+          }
+        }
+      },
+      "title": "RecorderConfig",
+      "type": "object"
+    },
+    "RobotRef": {
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "minLength": 1,
+          "title": "Family",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "family"
+      ],
+      "title": "RobotRef",
+      "type": "object"
+    },
+    "Services": {
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "$ref": "#/$defs/AgentConfig",
+          "default": {
+            "enabled": false,
+            "tools": []
+          }
+        },
+        "api": {
+          "$ref": "#/$defs/ApiConfig",
+          "default": {
+            "bind": "127.0.0.1:8640"
+          }
+        },
+        "recorder": {
+          "$ref": "#/$defs/RecorderConfig",
+          "default": {
+            "media": false,
+            "telemetry": {
+              "ring": "10m"
+            }
+          }
+        }
+      },
+      "title": "Services",
+      "type": "object"
+    },
+    "Target": {
+      "description": "What a profile runs against (HEW-ADR-0007).",
+      "enum": [
+        "fake",
+        "mock",
+        "sim",
+        "hardware",
+        "replay"
+      ],
+      "title": "Target",
+      "type": "string"
+    },
+    "TargetConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "driver": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Driver"
+        },
+        "hardware": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hardware"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "world": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "World"
+        }
+      },
+      "title": "TargetConfig",
+      "type": "object"
+    },
+    "TelemetryConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "ring": {
+          "default": "10m",
+          "pattern": "^[1-9][0-9]*(s|m|h)$",
+          "title": "Ring",
+          "type": "string"
+        }
+      },
+      "title": "TelemetryConfig",
+      "type": "object"
+    },
+    "Wiring": {
+      "additionalProperties": false,
+      "description": "What is physically true of one robot. Used by the hardware target only.",
+      "properties": {
+        "controllers": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ControllerWiring"
+          },
+          "title": "Controllers",
+          "type": "object"
+        },
+        "joints": {
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_]{0,62}\\.[A-Za-z][A-Za-z0-9_]{0,62}$": {
+              "$ref": "#/$defs/JointWiring"
+            }
+          },
+          "title": "Joints",
+          "type": "object"
+        },
+        "power_domains": {
+          "additionalProperties": {
+            "$ref": "#/$defs/PowerDomain"
+          },
+          "title": "Power Domains",
+          "type": "object"
+        }
+      },
+      "title": "Wiring",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "calibration": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calibration"
+    },
+    "capabilities": {
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$": {
+          "type": "string"
+        }
+      },
+      "title": "Capabilities",
+      "type": "object"
+    },
+    "compose": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Compose",
+      "type": "array"
+    },
+    "robot": {
+      "$ref": "#/$defs/RobotRef"
+    },
+    "schema": {
+      "const": "hewnity.profile/v0",
+      "title": "Schema",
+      "type": "string"
+    },
+    "services": {
+      "$ref": "#/$defs/Services",
+      "default": {
+        "agent": {
+          "enabled": false,
+          "tools": []
+        },
+        "api": {
+          "bind": "127.0.0.1:8640"
+        },
+        "recorder": {
+          "media": false,
+          "telemetry": {
+            "ring": "10m"
+          }
+        }
+      }
+    },
+    "targets": {
+      "additionalProperties": {
+        "$ref": "#/$defs/TargetConfig"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/Target"
+      },
+      "title": "Targets",
+      "type": "object"
+    },
+    "wiring": {
+      "$ref": "#/$defs/Wiring",
+      "default": {
+        "controllers": {},
+        "joints": {},
+        "power_domains": {}
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "robot",
+    "capabilities",
+    "targets"
+  ],
+  "title": "Profile",
+  "type": "object"
+}

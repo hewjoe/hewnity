@@ -1,0 +1,31 @@
+# The head profile from docs/planning/05-interface-sketches.md.
+# Pins and controllers are MyRobotLab defaults, not a measurement of the real robot.
+schema: hewnity.profile/v0
+robot:
+  id: inmoov-joe
+  family: inmoov
+compose:
+  - family://inmoov/assemblies/head
+calibration: ../calibration/head.yaml
+wiring:
+  controllers:
+    mega-left:  {driver: mrlcomm, port: /dev/ttyACM0}
+    mega-right: {driver: mrlcomm, port: /dev/ttyACM1}
+  power_domains:
+    head-rail:  {switch: manual, sensed: false}
+  joints:
+    head.rothead:  {controller: mega-left,  pin: 13, power: head-rail}
+    head.neck:     {controller: mega-left,  pin: 12, power: head-rail}
+    head.rollNeck: {controller: mega-right, pin: 12, power: head-rail}
+capabilities:
+  joint.move:  ros2.joint_trajectory
+  joint.state: ros2.joint_states
+targets:
+  fake:     {provider: fake}
+  mock:     {hardware: mock_components/GenericSystem}
+  sim:      {hardware: mujoco, world: family://inmoov/worlds/bench.xml}
+  hardware: {hardware: joint_state_topic, driver: hewnity_mrlcomm}
+services:
+  recorder: {telemetry: {ring: 10m}, media: off}
+  agent:    {enabled: false}
+  api:      {bind: "127.0.0.1:8640"}

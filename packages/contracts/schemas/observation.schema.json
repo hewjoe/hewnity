@@ -1,0 +1,79 @@
+{
+  "$defs": {
+    "Unit": {
+      "enum": [
+        "rad",
+        "rad/s",
+        "m",
+        "m/s",
+        "s",
+        "V",
+        "A",
+        "degC",
+        "1",
+        "By",
+        "count"
+      ],
+      "title": "Unit",
+      "type": "string"
+    },
+    "ValueKind": {
+      "description": "What a value is. The same words appear in every surface and recording.",
+      "enum": [
+        "measured",
+        "commanded",
+        "estimated",
+        "simulated",
+        "unknown"
+      ],
+      "title": "ValueKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One timestamped value with its unit, kind, and source.",
+  "properties": {
+    "kind": {
+      "$ref": "#/$defs/ValueKind"
+    },
+    "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.]*$",
+      "title": "Name",
+      "type": "string"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "source": {
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    },
+    "unit": {
+      "$ref": "#/$defs/Unit"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Value"
+    }
+  },
+  "required": [
+    "name",
+    "value",
+    "unit",
+    "kind",
+    "observed_at",
+    "source"
+  ],
+  "title": "Observation",
+  "type": "object"
+}

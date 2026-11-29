@@ -1,0 +1,51 @@
+[project]
+name = "hewnity-workspace"
+version = "0.0.0"
+description = "Workspace root for the Hewnity robotics platform. Not a published package."
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+hewnity-contracts = { workspace = true }
+hewnity-testkit = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "hewnity-contracts",
+    "hewnity-testkit",
+    "pyright>=1.1.390",
+    "pytest>=8.3",
+    "pyyaml>=6.0",
+    "ruff>=0.8",
+    "types-pyyaml>=6.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S", "SIM", "RUF", "ASYNC", "C4"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"]
+# The conformance suite is test code that ships in a package, so it asserts.
+"packages/testkit/src/hewnity_testkit/conformance.py" = ["S101"]
+
+[tool.pyright]
+include = ["packages", "tools"]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["packages", "tools"]
+pythonpath = ["tools"]
+addopts = "-q --import-mode=importlib"

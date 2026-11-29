@@ -1,0 +1,187 @@
+{
+  "$defs": {
+    "ErrorCode": {
+      "enum": [
+        "not_armed",
+        "out_of_range",
+        "unknown_target",
+        "wrong_robot",
+        "unauthorized",
+        "resource_busy",
+        "expired",
+        "unsupported",
+        "provider_unavailable",
+        "unknown_operation",
+        "stalled",
+        "internal"
+      ],
+      "title": "ErrorCode",
+      "type": "string"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "description": "One timestamped value with its unit, kind, and source.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ValueKind"
+        },
+        "name": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "unit": {
+          "$ref": "#/$defs/Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "unit",
+        "kind",
+        "observed_at",
+        "source"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "OperationState": {
+      "enum": [
+        "accepted",
+        "running",
+        "cancelling",
+        "completed",
+        "cancelled",
+        "failed",
+        "rejected",
+        "expired",
+        "outcome_unknown"
+      ],
+      "title": "OperationState",
+      "type": "string"
+    },
+    "Unit": {
+      "enum": [
+        "rad",
+        "rad/s",
+        "m",
+        "m/s",
+        "s",
+        "V",
+        "A",
+        "degC",
+        "1",
+        "By",
+        "count"
+      ],
+      "title": "Unit",
+      "type": "string"
+    },
+    "ValueKind": {
+      "description": "What a value is. The same words appear in every surface and recording.",
+      "enum": [
+        "measured",
+        "commanded",
+        "estimated",
+        "simulated",
+        "unknown"
+      ],
+      "title": "ValueKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One state change or progress update for an operation.",
+  "properties": {
+    "at": {
+      "format": "date-time",
+      "title": "At",
+      "type": "string"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ErrorCode"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "evidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ValueKind"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The kind of value that supports this outcome."
+    },
+    "message": {
+      "default": "",
+      "title": "Message",
+      "type": "string"
+    },
+    "observations": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Observation"
+      },
+      "title": "Observations",
+      "type": "array"
+    },
+    "operation_id": {
+      "format": "uuid",
+      "title": "Operation Id",
+      "type": "string"
+    },
+    "session_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The provider session the event belongs to.",
+      "title": "Session Id"
+    },
+    "state": {
+      "$ref": "#/$defs/OperationState"
+    }
+  },
+  "required": [
+    "operation_id",
+    "state",
+    "at"
+  ],
+  "title": "OperationEvent",
+  "type": "object"
+}

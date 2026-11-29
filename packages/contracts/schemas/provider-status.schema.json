@@ -1,0 +1,73 @@
+{
+  "$defs": {
+    "ArmState": {
+      "enum": [
+        "disarmed",
+        "armed",
+        "unknown"
+      ],
+      "title": "ArmState",
+      "type": "string"
+    },
+    "AssemblyStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "arm_state": {
+          "$ref": "#/$defs/ArmState"
+        },
+        "joints": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,62}\\.[A-Za-z][A-Za-z0-9_]{0,62}$",
+            "type": "string"
+          },
+          "title": "Joints",
+          "type": "array"
+        },
+        "name": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,62}$",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "arm_state",
+        "joints"
+      ],
+      "title": "AssemblyStatus",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "assemblies": {
+      "items": {
+        "$ref": "#/$defs/AssemblyStatus"
+      },
+      "title": "Assemblies",
+      "type": "array"
+    },
+    "connected": {
+      "title": "Connected",
+      "type": "boolean"
+    },
+    "session_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Session Id"
+    }
+  },
+  "required": [
+    "connected",
+    "session_id",
+    "assemblies"
+  ],
+  "title": "ProviderStatus",
+  "type": "object"
+}

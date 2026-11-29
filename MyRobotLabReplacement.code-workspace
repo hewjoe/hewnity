@@ -1,0 +1,25 @@
+{
+	"folders": [
+		{
+			"path": "../myrobotlab"
+		},
+		{
+			"path": "../mrlcomm"
+		},
+		{
+			"path": "../InMoov2"
+		},
+		{
+			"path": "../inmoov-memory"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"cstddef": "cpp"
+		},
+		"terminal.integrated.scrollback": 9999
+	}
+}

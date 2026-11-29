@@ -28,5 +28,9 @@ recordings/
 .env.*
 !.env.example
 
+# Agent worktrees and local Claude Code settings
+.claude/worktrees/
+.claude/settings.local.json
+
 # OS
 .DS_Store

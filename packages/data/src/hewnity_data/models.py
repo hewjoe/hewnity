@@ -2,15 +2,21 @@
 
 from enum import StrEnum
 from typing import Literal
+from uuid import UUID
 
 from hewnity_contracts import (
+    CapabilityName,
     Contract,
+    ErrorCode,
     JointName,
     Observation,
+    OperationState,
+    PrincipalId,
     RobotId,
     Target,
+    ValueKind,
 )
-from pydantic import Field
+from pydantic import AwareDatetime, Field
 
 
 class RefusalReason(StrEnum):
@@ -49,3 +55,41 @@ class Sample(Contract):
     metric: str
     joint: JointName | None
     observation: Observation
+
+
+class Revisions(Contract):
+    """The revisions a recording can name today. Sketch 4 also wants calibration and platform."""
+
+    provider: str = Field(description="Provider ID and version, as `id@version`.")
+    contracts: str
+    recorder: str
+
+
+class Episode(Contract):
+    """One operation as an episode: the metadata record of interface sketch 4.
+
+    The sketch's `profile`, `granted_by`, `revisions.calibration`, and `revisions.hewnity`
+    are absent because no contract carries them yet. Its `fps` is a property of a frame
+    table, not of the episode.
+    """
+
+    episode_id: UUID = Field(description="The operation ID.")
+    robot_id: RobotId
+    target: Target
+    capability: CapabilityName
+    task: str
+    principal: PrincipalId
+    outcome: OperationState = Field(description="Always a terminal state.")
+    outcome_recorded: bool = Field(
+        description="False when the recording holds no terminal event. The outcome is then "
+        "`outcome_unknown` because nothing establishes it."
+    )
+    evidence: ValueKind | None
+    error: ErrorCode | None
+    message: str
+    revisions: Revisions
+    trace_id: str | None
+    t_start: AwareDatetime = Field(
+        description="The time of the operation's first event, on the provider's clock."
+    )
+    duration_s: float = Field(description="From the first event to the terminal event.")

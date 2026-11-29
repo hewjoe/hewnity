@@ -16,6 +16,7 @@ from mcap.records import Channel, McapRecord, Message, Metadata, Schema
 from mcap.stream_reader import StreamReader
 from pydantic import ValidationError
 
+from .episodes import index_episodes
 from .gate import claims_measurement
 from .layout import (
     EVENT_SCHEMA,
@@ -27,7 +28,7 @@ from .layout import (
     REFUSALS_METADATA,
     REQUEST_SCHEMA,
 )
-from .models import RecordingInfo, Refusal, Sample
+from .models import Episode, RecordingInfo, Refusal, Sample
 
 
 @dataclass(frozen=True)
@@ -48,6 +49,12 @@ class Recording:
     @property
     def damaged(self) -> bool:
         return bool(self.damage)
+
+    def episodes(self) -> tuple[Episode, ...]:
+        """One episode per operation whose request is in the recording."""
+        if self.info is None:
+            return ()
+        return index_episodes(self.info, self.requests, self.events)
 
 
 def read_recording(source: str | Path | IO[bytes]) -> Recording:

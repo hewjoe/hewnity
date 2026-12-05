@@ -1,0 +1,43 @@
+# The ROS 2 development environment (HEW-ADR-0004): ROS 2 Jazzy from RoboStack, Python 3.12.
+#
+# Only the ROS lanes need it. The pure-Python lanes use the uv workspace and `just check`.
+# Create it with `just ros-setup`; the ROS recipes are at the end of the justfile.
+#
+# Tested on osx-arm64 only. Add a platform here when someone has run the ROS tests on it.
+
+[workspace]
+name = "hewnity-ros"
+channels = ["robostack-jazzy", "conda-forge"]
+# The RoboStack ros2_control builds require macOS 14 or newer. pixi assumes 13 unless told.
+platforms = [{ name = "macos-arm64", subdir = "osx-arm64", macos = "14.0" }]
+
+[dependencies]
+python = "3.12.*"
+
+# RoboStack rebuilt its Jazzy channel for Python 3.14 on 2026-10-22 (build series 27 and
+# later, mutex 0.20 and later). Series 25 and 26 (mutex 0.19) are the last Python 3.12 builds,
+# so this pin is what keeps the environment on Python 3.12. It also freezes every ROS package
+# at its 2026-10 version: ros2_control 4.49.0 and ros2_controllers 4.43.0, not 4.50.0 and 4.43.1.
+ros2-distro-mutex = "0.19.*"
+
+# ROS 2 core: rclpy, launch, the ros2 command, and the default middleware.
+ros-jazzy-ros-core = "*"
+ros-jazzy-robot-state-publisher = "*"
+
+# ros2_control. Mock hardware (mock_components/GenericSystem) ships in hardware_interface.
+ros-jazzy-controller-manager = "*"
+ros-jazzy-hardware-interface = "*"
+ros-jazzy-joint-trajectory-controller = "*"
+ros-jazzy-joint-state-broadcaster = "*"
+ros-jazzy-control-msgs = "*"
+
+# The same tools and versions as uv.lock, so both environments agree on lint and types.
+pydantic = ">=2.9,<3"
+pytest = ">=8.3"
+ruff = "==0.17.6"
+pyright = "==1.1.414"
+
+[pypi-dependencies]
+hewnity-contracts = { path = "packages/contracts", editable = true }
+hewnity-testkit = { path = "packages/testkit", editable = true }
+hewnity-provider-ros2 = { path = "packages/provider-ros2", editable = true }

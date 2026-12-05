@@ -8,6 +8,7 @@ from .record import Check, Decision, Entry, EventSource, OperationRecord, Report
 from .status import AssemblyView, SupervisorStatus
 from .store import FILE_FORMAT, JsonlStore, MemoryStore, OperationStore, StoreFormatError
 from .supervisor import Supervisor, SupervisorPolicy
+from .timeline import TimelineLine, format_timeline, timeline
 
 __version__ = "0.1.0"
 
@@ -37,5 +38,8 @@ __all__ = [
     "SupervisorStatus",
     "Surface",
     "SystemClock",
+    "TimelineLine",
+    "format_timeline",
     "kind_of",
+    "timeline",
 ]

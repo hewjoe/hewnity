@@ -1,6 +1,6 @@
 # HEW-ADR-0005: Repository layout and lanes
 
-Date: 2026-11-28. Status: accepted by the owner on 2026-11-28. Validation: `packages/contracts`, `packages/testkit`, and the import-boundary check exist. The other directories are created by their lanes.
+Date: 2026-11-28. Status: accepted by the owner on 2026-11-28. Validation: `packages/contracts`, `packages/testkit`, and the import-boundary check exist, and three lanes have been built in parallel under these rules. The other directories are created by their lanes. See the verification notes at the end.
 
 ## Context
 
@@ -60,3 +60,10 @@ A plain Python package that imports `rclpy` can run as a node and be started fro
 ## Revisit
 
 Revisit if lanes keep needing changes in each other's directories, which would mean the boundaries are in the wrong place.
+
+## Verification notes
+
+Added after acceptance. These record what was checked and when; they do not change the decision.
+
+- **2026-12-05, the item under "To verify": confirmed.** From the provider lane (pull request #8). `hewnity-provider-ros2` is installed in editable mode through pixi with no ament build. A node in it ran directly with `python -m`, and from a launch file that names the Python executable and module. `ros2 run` and `Node(package=...)` cannot find such a package, because it has no ament index entry.
+- **2026-12-05, three lanes ran in parallel.** `core`, `provider-ros2`, and `data` were built at the same time in separate worktrees and touched no shared file except `uv.lock`. Each had to invent a stand-in where a seam has no contract; [HEW-ADR-0009](0009-composition-root-and-seams.md) proposes the remedy.

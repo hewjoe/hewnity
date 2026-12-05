@@ -1,6 +1,6 @@
 # HEW-ADR-0008: Data, recording, and observability
 
-Date: 2026-11-28. Status: accepted by the owner on 2026-11-28. It replaces the working recommendation for HEW-D9. Validation: the metric catalog exists in the contracts package. Nothing else here is implemented or measured.
+Date: 2026-11-28. Status: accepted by the owner on 2026-11-28. It replaces the working recommendation for HEW-D9. Validation: the metric catalog exists in the contracts package, and a recorder exists for the fake target. Nothing here has run with ROS 2, and nothing is measured. See the verification notes at the end.
 
 ## Context
 
@@ -56,3 +56,10 @@ Two risks pull the other way. The review's privacy findings apply to recordings 
 ## Revisit
 
 Revisit the tiers when the first household recording is proposed, and the container if a needed tool cannot read MCAP.
+
+## Verification notes
+
+Added after acceptance. These record what was checked and when; they do not change the decision.
+
+- **2026-12-05, a recorder exists for the path with no ROS.** From the data lane (pull request #6). It writes the contract types to MCAP with the `mcap` Python library and reads them back as episodes and fixed-rate frames. It has been fed by the fake provider only. Decision item 3 names rosbag2 as the writer; that still applies to the ROS targets and has not been tried.
+- **2026-12-05, what the contracts do not yet support.** Observation names are not connected to the metric catalog, so decision item 5 cannot be enforced from the contracts alone. No provider reports commanded values, so decision item 1 is met only by using the request's target. The profile has no frame rate. The ring buffer, the budget, OpenTelemetry, and the LeRobot export are not built.

@@ -8,7 +8,7 @@ This file states rules. Reasons and alternatives live in `docs/decisions/`. When
 
 Hewnity is a robotics platform for personal robots: an InMoov humanoid first, then a Spot Micro, small indoor rovers, and RC cars on private land. It is inspired by ROS 2 and MyRobotLab. It builds on existing frameworks and adds the layer they lack: one way to configure, operate, observe, and converse with a robot, and to record what it does for analysis and training.
 
-Status on 2026-11-29: HEW-ADR-0001 to 0008 are accepted. Two packages exist, `contracts` and `testkit`. There is no runtime and no ROS 2 integration yet. The repository is public at `github.com/hewjoe/hewnity`, and CI runs `just check` on every push and pull request. Do not assume a command, package, or workflow exists until this file lists it.
+Status on 2026-12-05: HEW-ADR-0001 to 0008 are accepted, and 0009 is proposed. Five packages exist: `contracts`, `testkit`, `core` (the supervisor), `provider-ros2` (tested against mock hardware on macOS), and `data` (the recorder). Nothing wires them into one program yet: there is no command line, no HTTP API, and no run on Linux or on hardware. The repository is public at `github.com/hewjoe/hewnity`, and CI runs `just check` on every push and pull request. Do not assume a command, package, or workflow exists until this file lists it.
 
 Read in this order: `README.md`, then `docs/decisions/` (accepted ADRs govern; proposed ADRs are drafts), then `packages/contracts/README.md` for the vocabulary. `research/` is a dated archive from 2026-10-17, not policy.
 
@@ -80,15 +80,17 @@ just check          # everything CI runs: lint, types, boundaries, schemas-check
 just test -k name   # run some tests; extra arguments go to pytest
 just format         # apply formatting and safe lint fixes
 just schemas        # regenerate the published JSON Schemas after an approved contract change
+just ros-setup      # create the ROS 2 environment from pixi.lock (about 1.2 GB)
+just ros-check      # lint, type check, and test the ROS packages against the mock target
 ```
 
-`just check` must pass before a change is done. The recipes are in `justfile`, and each is a plain `uv run` command if `just` is missing. Commands for ROS 2, the UI, and Rust do not exist yet; do not invent them.
+`just check` must pass before a change is done. The recipes are in `justfile`, and each is a plain `uv run` command if `just` is missing. Commands for the UI and Rust do not exist yet; do not invent them. The ROS recipes have been run on macOS on Apple silicon only.
 
 Security scanning runs in CI, in the `security` workflow: gitleaks over the whole history, osv-scanner over the lockfiles, and CodeQL. There is no local command for it yet. A finding that was read and is not a secret goes in `.gitleaksignore` with a comment saying why.
 
 A new directory under `packages/` joins the workspace by itself. Run `just setup` again and commit the changed `uv.lock`; do not edit the root `pyproject.toml` to add a package.
 
-`just check` does not test the ROS packages. Their tests are collected only where `rclpy` can be imported, and they are excluded from the root type check, so a green `just check` or CI run says nothing about ROS 2. A ROS package runs its own lint, type check, and tests in the pixi environment and reports them separately.
+`just check` does not test the ROS packages. Their tests are collected only where `rclpy` can be imported, and they are excluded from the root type check, so a green `just check` or CI run says nothing about ROS 2. A ROS package runs its own lint, type check, and tests in the pixi environment with `just ros-check`, and reports them separately. Those tests start real ROS 2 processes: they set `ROS_HOME` to a temporary directory and choose their own `ROS_DOMAIN_ID`, and so must anything else that starts ROS.
 
 ## External tools
 

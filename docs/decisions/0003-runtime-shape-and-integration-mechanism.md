@@ -1,6 +1,6 @@
 # HEW-ADR-0003: Runtime shape, integration mechanism, and transport
 
-Date: 2026-11-28. Status: accepted by the owner on 2026-11-28. It closes HEW-D2, HEW-D3, and HEW-D12. Validation: the provider interface and the operation states exist in the contracts package; the ROS 2 mapping is not implemented, and the items under "To verify" are open.
+Date: 2026-11-28. Status: accepted by the owner on 2026-11-28. It closes HEW-D2, HEW-D3, and HEW-D12. Validation: the provider interface and the operation states exist in the contracts package. The ROS 2 mapping for `joint.move` runs against mock hardware on macOS; nothing has run on Linux or on hardware. See the verification notes at the end: items 1 to 3 under "To verify" are answered, and decision item 4 needs amending.
 
 ## Context
 
@@ -55,3 +55,17 @@ Several concepts the [architecture document](../planning/03-architecture-and-dec
 ## Revisit
 
 Revisit when a second real provider (MyRobotLab or custom) exists, when a custom message is needed, or when a measurement in item 4 exceeds what the first part tolerates.
+
+## Verification notes
+
+Added after acceptance. These record what was checked and when; they do not change the decision.
+
+- **2026-12-05, the ROS 2 provider on the mock target.** From the provider lane (pull request #8): ros2_control 4.49.0 and ros2_controllers 4.43.0 under pixi on macOS arm64. Each item below has a test in `packages/provider-ros2/tests/test_verification.py`, and those tests passed again in review.
+  - **To verify 1: confirmed.** With one trajectory controller active, activating a second on the same joint failed in both strict and best-effort mode: the command interface "is currently claimed by another controller".
+  - **To verify 2: confirmed.** `ActionClient.send_goal_async` accepts a goal UUID, and an independent subscriber on the controller's status topic saw the operation ID.
+  - **To verify 3: measured on mock hardware.** On cancel the controller holds the position it had when the cancel arrived, with no ramp, and stays active. Mock hardware has no load, so whether this suits a gravity-loaded joint is still open.
+  - **To verify 4: not done.** The topic-based hardware path was out of scope.
+- **2026-12-05, decision item 4 is not sufficient as written.** Setting a hardware component `inactive` under an active, executing controller returned success, left the controller active with its interfaces claimed, and the mock joint ran on to its target. The provider therefore treats an assembly as armed only when the hardware component **and** its controller are active, and disarms by deactivating the controller first. Item 4 needs amending by a later ADR, together with the contract: `ArmState` has no value for a half-armed assembly. What a real driver does while inactive is not shown by mock hardware.
+- **2026-12-05, two consequences found.**
+  - One goal goes to one controller, so one operation covers one assembly. The provider refuses a move across assemblies, and a second operation on a busy assembly even for another joint.
+  - Only the provider can see a goal that another ROS client sends to a controller, and the `Provider` interface has no way to report it. The provider logs a warning. The consequence above that "the supervisor detects goals it did not issue" is not implemented.

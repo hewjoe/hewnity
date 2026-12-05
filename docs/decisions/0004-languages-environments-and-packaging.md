@@ -76,3 +76,8 @@ Added after acceptance. These record what was checked and when; they do not chan
   - There is no pre-commit hook yet, because gitleaks is not installed on the development machine.
   - GitHub's own secret scanning and push protection were already on, because the repository is public.
 - **2026-11-29, first scans, run locally in containers.** gitleaks 8.30.1 over the history on `main` reported one finding, a reference-list line in `research/05` that names a public repository. It is recorded in `.gitleaksignore`. osv-scanner 2.7.1 found no known vulnerability in the 18 packages in `uv.lock`.
+- **2026-12-05, the pixi environment.** From the provider lane (pull request #8). `pixi install` took 61 s and the environment is 1.2 GB with 415 packages. The ROS-side lint, type check, and 67 tests run under it on macOS arm64.
+  - **To verify 1: yes for `ros2_control` and `ros2_controllers`.** `rosbag2` and the topic-based hardware interface were not installed or tried.
+  - **To verify 2: only with a pin.** RoboStack rebuilt its Jazzy channel for Python 3.14 on 2026-10-22. The environment pins the last Python 3.12 build series, which freezes ROS on macOS at its 2026-10 versions (ros2_control 4.49.0, not 4.50.0). In review, ros2_control 4.50 did not solve with Python 3.12. "Python 3.12 everywhere" therefore holds on macOS only on a snapshot that receives no updates. Ubuntu 24.04 is not affected.
+  - **To verify 3: not done.**
+- **2026-12-05, two gaps in the security table.** osv-scanner does not read `pixi.lock`, so nothing scans the conda packages. And the environment contains 42 packages whose licence mentions GPL or LGPL (none AGPL): development tools and system libraries that ROS pulls in. Nothing is vendored into the repository.

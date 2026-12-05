@@ -1,6 +1,6 @@
 # HEW-ADR-0007: Virtual targets and simulation
 
-Date: 2026-11-28. Status: accepted by the owner on 2026-11-28. It closes HEW-D7. Validation: the `fake` target exists in `packages/testkit` and passes the conformance scenarios. The other four targets are not implemented.
+Date: 2026-11-28. Status: accepted by the owner on 2026-11-28. It closes HEW-D7. Validation: the `fake` target exists in `packages/testkit` and passes the conformance scenarios. The `mock` target exists in `packages/provider-ros2` and passes 20 of 21, on macOS only. The other three targets are not implemented. See the verification notes at the end.
 
 ## Context
 
@@ -48,3 +48,14 @@ Whether the rover simulation runs acceptably on macOS under pixi. If not, the si
 ## Revisit
 
 Revisit when a capability's acceptance test needs dynamics the mock cannot provide, or when the first hardware results disagree with the mock in a way that matters.
+
+## Verification notes
+
+Added after acceptance. These record what was checked and when; they do not change the decision.
+
+- **2026-12-05, the `mock` target exists.** From the provider lane (pull request #8). The ROS 2 provider passes 20 of the 21 conformance scenarios against ros2_control mock hardware on macOS arm64, in three consecutive runs. The stalled-joint scenario is skipped: mock hardware cannot hold one joint still, as rule 3 expected.
+- **2026-12-05, the first test that the contract is shared found differences.** The two virtual providers both pass, and they disagree where the scenarios do not look:
+  - The fake allows a second operation on another joint of a busy assembly. The ROS 2 provider refuses it.
+  - The fake allows a move across assemblies. The ROS 2 provider refuses it.
+  - On ROS 2 a goal runs the moment it is accepted, so "cancelled before execution" does not exist there, and an accepted operation cannot expire.
+  - The scenarios read a position straight after a terminal event. That holds on a manual clock; the ROS 2 provider has to wait for motion to settle first.

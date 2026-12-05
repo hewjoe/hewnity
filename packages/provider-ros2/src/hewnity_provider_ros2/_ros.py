@@ -251,9 +251,12 @@ class RosGraph:
 
     # Crossing from the asyncio thread to the spin thread
 
-    async def _wait(self, future: asyncio.Future[Any], what: str, extra: float = 0.0) -> Any:
+    def _require_open(self) -> None:
         if self._closed:
             raise GraphUnavailable("the connection to the ROS 2 graph was closed")
+
+    async def _wait(self, future: asyncio.Future[Any], what: str, extra: float = 0.0) -> Any:
+        self._require_open()
         self._waiting.add(future)
         try:
             async with asyncio.timeout(self._call_timeout + extra):
@@ -267,6 +270,7 @@ class RosGraph:
 
     async def _run(self, function: Callable[[], Any], what: str) -> Any:
         """Call a function on the spin thread and return what it returns."""
+        self._require_open()
         result: asyncio.Future[Any] = self._loop.create_future()
 
         def work() -> None:
@@ -282,6 +286,7 @@ class RosGraph:
 
     async def _await(self, start: Callable[[], Any], what: str, extra: float = 0.0) -> Any:
         """Start an rclpy future on the spin thread and wait for its result here."""
+        self._require_open()
         result: asyncio.Future[Any] = self._loop.create_future()
 
         def finished(done: Any) -> None:

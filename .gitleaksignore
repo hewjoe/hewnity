@@ -1,0 +1,6 @@
+# Findings that were read and are not secrets. One fingerprint per line: commit:file:rule:line.
+# Do not quote the matched text in a comment here, or this file is flagged too.
+#
+# research/05, reference 74: a citation of two public repositories, worded in a way
+# that matches the generic key rule.
+bf6d4ea655d884bee89630537114519eb64b53d4:research/05-landscape-platforms-middleware-sim-webstack.md:generic-api-key:354

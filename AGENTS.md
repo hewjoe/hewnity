@@ -82,7 +82,9 @@ just format         # apply formatting and safe lint fixes
 just schemas        # regenerate the published JSON Schemas after an approved contract change
 ```
 
-`just check` must pass before a change is done. The recipes are in `justfile`, and each is a plain `uv run` command if `just` is missing. Commands for ROS 2, the UI, Rust, and security scanning do not exist yet; do not invent them.
+`just check` must pass before a change is done. The recipes are in `justfile`, and each is a plain `uv run` command if `just` is missing. Commands for ROS 2, the UI, and Rust do not exist yet; do not invent them.
+
+Security scanning runs in CI, in the `security` workflow: gitleaks over the whole history, osv-scanner over the lockfiles, and CodeQL. There is no local command for it yet. A finding that was read and is not a secret goes in `.gitleaksignore` with a comment saying why.
 
 A new directory under `packages/` joins the workspace by itself. Run `just setup` again and commit the changed `uv.lock`; do not edit the root `pyproject.toml` to add a package.
 

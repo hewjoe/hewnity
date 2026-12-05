@@ -46,7 +46,7 @@ Run `just setup`, then `just check`. Both need `uv` and `just`.
 
 ## Status and authority
 
-As of **2026-11-29**, this repository contains research, planning, accepted decisions, and the first two packages. It does not contain a robotics runtime: nothing here talks to ROS 2 or to hardware yet. The contracts are version 0.1.0 and await the owner's review. The repository is public on GitHub with no licence chosen yet (HEW-D11), so nobody else may reuse it. CI runs lint, type checks, the lane-boundary check, the schema check, and the tests; security scanning is not set up.
+As of **2026-11-29**, this repository contains research, planning, accepted decisions, and the first two packages. It does not contain a robotics runtime: nothing here talks to ROS 2 or to hardware yet. The contracts are version 0.1.0 and await the owner's review. The repository is public on GitHub with no licence chosen yet (HEW-D11), so nobody else may reuse it. CI runs lint, type checks, the lane-boundary check, the schema check, and the tests, and scans for secrets, vulnerable dependencies, and unsafe code.
 
 New project documentation and implementation belong in this repository. The sibling [inmoov-memory design](../inmoov-memory/README.md) supplies useful memory, privacy, and evaluation work. Links to that folder require the shared workspace; its existing decisions have not automatically become Hewnity decisions.
 

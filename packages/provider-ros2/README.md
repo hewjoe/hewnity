@@ -2,7 +2,7 @@
 
 The ROS 2 implementation of `hewnity_contracts.Provider`. A `joint.move` becomes a `FollowJointTrajectory` goal whose goal UUID is the operation ID, sent to the joint trajectory controller of the joint's assembly. Arming is the ros2_control lifecycle: an assembly is one hardware component and one trajectory controller, armed when both are `active`. Operation states come from the goal status, and positions from `/joint_states`. This slice runs on the `mock` target only (ros2_control mock hardware), so every value it reports is labelled `simulated`. Decisions behind it: [HEW-ADR-0003](../../docs/decisions/0003-runtime-shape-and-integration-mechanism.md), [0004](../../docs/decisions/0004-languages-environments-and-packaging.md), [0005](../../docs/decisions/0005-repository-layout-and-lanes.md), and [0007](../../docs/decisions/0007-virtual-targets-and-simulation.md).
 
-Status: version 0.1.0, written 2026-11-29. Tested on macOS on Apple silicon under pixi, with ROS 2 Jazzy, ros2_control 4.49.0, and ros2_controllers 4.43.0. Not run on Linux, in Docker, in CI, or against hardware.
+Status: version 0.1.0, written 2026-11-29 and last tested 2026-12-05. Tested on macOS on Apple silicon under pixi, with ROS 2 Jazzy, ros2_control 4.49.0, and ros2_controllers 4.43.0. Not run on Linux, in Docker, in CI, or against hardware.
 
 ## Running it
 

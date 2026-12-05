@@ -5,6 +5,7 @@ requires-python = "==3.12.*"
 [manifest]
 members = [
     "hewnity-contracts",
+    "hewnity-core",
     "hewnity-data",
     "hewnity-testkit",
     "hewnity-workspace",
@@ -38,6 +39,33 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "pydantic", specifier = ">=2.9,<3" }]
+
+[[package]]
+name = "hewnity-core"
+version = "0.1.0"
+source = { editable = "packages/core" }
+dependencies = [
+    { name = "hewnity-contracts" },
+    { name = "pydantic" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "hewnity-testkit" },
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "hewnity-contracts", editable = "packages/contracts" },
+    { name = "pydantic", specifier = ">=2.9,<3" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "hewnity-testkit", editable = "packages/testkit" },
+    { name = "pytest", specifier = ">=8.3" },
+]
 
 [[package]]
 name = "hewnity-data"

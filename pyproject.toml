@@ -40,6 +40,16 @@ select = ["E", "F", "W", "I", "UP", "B", "S", "SIM", "RUF", "ASYNC", "C4"]
 
 [tool.pyright]
 include = ["packages", "tools"]
+# The ROS lanes import rclpy, which this environment lacks. They are type-checked under pixi.
+# Keep this list in step with ROS_LANES in tools/check_boundaries.py.
+exclude = [
+    "packages/provider-ros2",
+    "packages/sim",
+    "packages/hw-mrlcomm",
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.*",
+]
 pythonVersion = "3.12"
 typeCheckingMode = "strict"
 venvPath = "."

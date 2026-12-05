@@ -8,7 +8,7 @@ This file states rules. Reasons and alternatives live in `docs/decisions/`. When
 
 Hewnity is a robotics platform for personal robots: an InMoov humanoid first, then a Spot Micro, small indoor rovers, and RC cars on private land. It is inspired by ROS 2 and MyRobotLab. It builds on existing frameworks and adds the layer they lack: one way to configure, operate, observe, and converse with a robot, and to record what it does for analysis and training.
 
-Status on 2026-11-28: HEW-ADR-0001 to 0008 are accepted. Two packages exist, `contracts` and `testkit`. There is no runtime, no ROS 2 integration, and no GitHub remote yet, and the CI workflow has never run. Do not assume a command, package, or workflow exists until this file lists it.
+Status on 2026-11-29: HEW-ADR-0001 to 0008 are accepted. Two packages exist, `contracts` and `testkit`. There is no runtime and no ROS 2 integration yet. The repository is public at `github.com/hewjoe/hewnity`, and CI runs `just check` on every push and pull request. Do not assume a command, package, or workflow exists until this file lists it.
 
 Read in this order: `README.md`, then `docs/decisions/` (accepted ADRs govern; proposed ADRs are drafts), then `packages/contracts/README.md` for the vocabulary. `research/` is a dated archive from 2026-10-17, not policy.
 
@@ -75,7 +75,7 @@ Test behaviour and boundaries, not implementation detail. The cases that matter 
 ## Commands
 
 ```
-just setup          # create the environment from the lockfile (uv sync)
+just setup          # create the environment from the lockfile (uv sync --all-packages)
 just check          # everything CI runs: lint, types, boundaries, schemas-check, test
 just test -k name   # run some tests; extra arguments go to pytest
 just format         # apply formatting and safe lint fixes
@@ -84,13 +84,17 @@ just schemas        # regenerate the published JSON Schemas after an approved co
 
 `just check` must pass before a change is done. The recipes are in `justfile`, and each is a plain `uv run` command if `just` is missing. Commands for ROS 2, the UI, Rust, and security scanning do not exist yet; do not invent them.
 
+A new directory under `packages/` joins the workspace by itself. Run `just setup` again and commit the changed `uv.lock`; do not edit the root `pyproject.toml` to add a package.
+
+`just check` does not test the ROS packages. Their tests are collected only where `rclpy` can be imported, and they are excluded from the root type check, so a green `just check` or CI run says nothing about ROS 2. A ROS package runs its own lint, type check, and tests in the pixi environment and reports them separately.
+
 ## External tools
 
 These command-line tools are how agents reach systems outside the repo. Reading is free. Changing anything outside the repo follows rule 15.
 
 | Tool | Use it for | Limits |
 |---|---|---|
-| `git` | Branches, commits, worktrees | Once a remote exists, never commit to `main` directly, never force-push a shared branch, never rewrite published history |
+| `git` | Branches, commits, worktrees | Never commit to `main` directly, never force-push a shared branch, never rewrite published history |
 | `gh` | Issues, pull requests, Actions runs, releases, wiki | Open and update your own issues and PRs freely. Merging, releasing, and repository settings belong to the owner |
 | `aws` | Cloud resources, when a component needs them | No use is defined yet. Read-only calls only, until an ADR names the account, region, and purpose. Never print or store credentials |
 | `docker` | Reproducible builds, ROS 2 on Ubuntu, CI parity | Do not push images without the owner |
@@ -100,7 +104,9 @@ If a tool is missing, say so. Do not install system software or change global co
 
 ## GitHub workflow
 
-GitHub is the home for the repository, Actions, issues, pull requests, releases, and the wiki. The remote does not exist yet; until it does, work on local branches.
+GitHub is the home for the repository, Actions, issues, pull requests, releases, and the wiki. The remote is `github.com/hewjoe/hewnity`.
+
+The repository is public. Every commit, branch, issue, pull request, comment, and Actions log can be read by anyone and may be copied before it is deleted. Write nothing there that rules 8 and 13 keep out of the repo, and no detail of the owner's home, network, or accounts.
 
 - One issue per unit of work. Reference it in the branch and the PR.
 - Branch names are `<lane>/<short-topic>`. One lane per branch, one worktree per agent.
@@ -115,6 +121,7 @@ GitHub is the home for the repository, Actions, issues, pull requests, releases,
 The layout is set by HEW-ADR-0005. `just check` enforces the import rules.
 
 - A lane owns one directory under `packages/`, `ui/`, or `crates/`. Do not edit outside it, even to fix another lane's bug; open an issue.
+- A lane works in its own worktree under `.claude/worktrees/<lane>`, on a branch named for the lane. The main checkout stays on `main`.
 - Every package depends on the contracts package. Lanes do not import each other.
 - Only ROS packages import `rclpy`. Everything else is plain Python that tests in milliseconds.
 - Use standard ROS 2 message types.

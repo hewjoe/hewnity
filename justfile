@@ -3,9 +3,9 @@
 default:
     @just --list
 
-# Create the environment from the lockfile.
+# Create the environment from the lockfile, with every workspace package installed.
 setup:
-    uv sync
+    uv sync --all-packages
 
 # Lint and check formatting.
 lint:

@@ -46,10 +46,10 @@ Run `just setup`, then `just check`. Both need `uv` and `just`.
 
 ## Status and authority
 
-As of **2026-11-28**, this repository contains research, planning, accepted decisions, and the first two packages. It does not contain a robotics runtime: nothing here talks to ROS 2 or to hardware yet. The contracts are version 0.1.0 and await the owner's review. The CI workflow has never run, because the repository has no GitHub remote.
+As of **2026-11-29**, this repository contains research, planning, accepted decisions, and the first two packages. It does not contain a robotics runtime: nothing here talks to ROS 2 or to hardware yet. The contracts are version 0.1.0 and await the owner's review. The repository is public on GitHub with no licence chosen yet (HEW-D11), so nobody else may reuse it. CI runs lint, type checks, the lane-boundary check, the schema check, and the tests; security scanning is not set up.
 
 New project documentation and implementation belong in this repository. The sibling [inmoov-memory design](../inmoov-memory/README.md) supplies useful memory, privacy, and evaluation work. Links to that folder require the shared workspace; its existing decisions have not automatically become Hewnity decisions.
 
 Use the distilled material in `research/` before reading `myrobotlab/`, `mrlcomm/`, or `InMoov2/`. Revisit original source only for a specific unresolved question, such as implementing the exact firmware protocol on an inventoried board.
 
-Next steps: review the contracts; commit and create the GitHub remote so lanes can work in their own worktrees; then start the first lanes (the ROS 2 provider, the supervisor and command line, and the data plane). The hardware lane still waits on the first part's inventory: its board and firmware, wiring, stop path, and host.
+Next steps: review the contracts; run the first lanes (the supervisor, the ROS 2 provider against mock hardware, and the recorder), each tracked by a GitHub issue; then decide how the lanes are wired into one program. The hardware lane still waits on the first part's inventory: its board and firmware, wiring, stop path, and host.

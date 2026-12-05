@@ -1,4 +1,4 @@
-# Not yet run: the repository has no GitHub remote. Treat it as untested until the first run passes.
+# Runs the same checks as `just check`. ROS packages are skipped here; see conftest.py.
 name: ci
 
 on:
@@ -22,7 +22,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-      - run: uv sync --locked
+      - run: uv sync --locked --all-packages
       - name: Lint
         run: |
           uv run ruff check .

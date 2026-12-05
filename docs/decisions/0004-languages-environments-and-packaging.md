@@ -1,6 +1,6 @@
 # HEW-ADR-0004: Languages, environments, and packaging
 
-Date: 2026-11-28. Status: accepted by the owner on 2026-11-28. It closes HEW-D5 and selects the ROS 2 distribution. Validation: the `uv` workspace, `justfile`, lint, type, and test checks exist and pass on macOS. The pixi and Docker environments have not been built, the CI workflow has never run, and security scanning is not set up.
+Date: 2026-11-28. Status: accepted by the owner on 2026-11-28. It closes HEW-D5 and selects the ROS 2 distribution. Validation: the `uv` workspace, `justfile`, lint, type, and test checks exist and pass on macOS and in CI. The pixi and Docker environments have not been built, and security scanning is not set up. See the verification notes at the end.
 
 ## Context
 
@@ -64,3 +64,10 @@ If item 1 fails for a package the first slice needs, the ROS lanes fall back to 
 ## Revisit
 
 Revisit when the robot's computer and operating system are chosen, when Lyrical's macOS coverage is confirmed, or after a Nix spike if the owner wants one.
+
+## Verification notes
+
+Added after acceptance. These record what was checked and when; they do not change the decision.
+
+- **2026-11-29, CI.** The workflow ran on GitHub for the first time and passed. It covers the pure-Python packages only.
+- **2026-11-29, RoboStack channel listing.** `pixi search` on the `robostack-jazzy` channel for `osx-arm64` lists `ros2_control` 4.50.0, `ros2_controllers` 4.43.1 (including the joint trajectory controller and joint state broadcaster), `rosbag2` 0.26.11 with MCAP storage, `twist_mux`, `xacro`, and `navigation2`. Mock hardware ships inside `hardware_interface`, which is listed. `joint_state_topic_hardware_interface` is **not** listed; the older `topic_based_ros2_control` 0.3.0 is. This is a listing, not a run: no pixi environment has been built yet, so items 1 to 3 above stay open until the ROS 2 provider lane reports.

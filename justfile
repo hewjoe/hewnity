@@ -39,3 +39,27 @@ schemas-check:
 
 # Everything CI runs.
 check: lint types boundaries schemas-check test
+
+# ---- ROS 2 lanes (HEW-ADR-0004) -------------------------------------------------------
+# These run in the pixi environment from pixi.toml, not in the uv environment, and `check`
+# does not run them. Tested on macOS on Apple silicon only. Owned by the provider-ros2 lane.
+
+# Create the ROS 2 environment from pixi.lock (about 1.2 GB under .pixi/).
+ros-setup:
+    pixi install --locked
+
+# Lint and check formatting of the ROS packages, with the same ruff version as `lint`.
+ros-lint:
+    pixi run --locked ruff check packages/provider-ros2
+    pixi run --locked ruff format --check packages/provider-ros2
+
+# Type-check the ROS packages against rclpy. The strictness is set in the package.
+ros-types:
+    pixi run --locked pyright -p packages/provider-ros2
+
+# Run the ROS tests against the mock target. Extra arguments go to pytest.
+ros-test *args:
+    pixi run --locked pytest packages/provider-ros2 {{ args }}
+
+# Everything the ROS lanes check: lint, types, and tests.
+ros-check: ros-lint ros-types ros-test

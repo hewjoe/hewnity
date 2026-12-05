@@ -50,7 +50,9 @@ def _nodes(context: LaunchContext) -> list[Node | RegisterEventHandler]:
             output="screen",
         ),
         joint_states,
-        # Spawners take a shared lock. Started together, the second waits about three seconds.
+        # One spawner after the other, as the ros2_control examples do. The second still
+        # spends about three seconds finding the controller manager in roughly one start
+        # in four (macOS, discovery limited to the host). The cause is not established.
         RegisterEventHandler(OnProcessExit(target_action=joint_states, on_exit=[trajectories])),
     ]
 

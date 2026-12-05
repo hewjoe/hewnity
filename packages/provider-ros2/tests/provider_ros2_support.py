@@ -56,7 +56,7 @@ JOINTS: tuple[JointConfig, ...] = tuple(
     for joint in DEFAULT_JOINTS
 )
 
-# The first launch after an install is slow on macOS (about 20 s); later ones take about 3 s.
+# The first launch after an install is slow on macOS (about 20 s); later ones take 1 to 5 s.
 TIMING = Timing(connect_timeout=45.0)
 
 

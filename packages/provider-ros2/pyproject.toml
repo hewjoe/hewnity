@@ -1,0 +1,37 @@
+[project]
+name = "hewnity-provider-ros2"
+version = "0.1.0"
+description = "The ROS 2 provider for Hewnity: joint.move through ros2_control, on the mock target."
+readme = "README.md"
+requires-python = ">=3.12"
+# ROS 2 packages (rclpy, control_msgs, controller_manager_msgs, launch) are not on PyPI.
+# They come from the pixi environment defined in the root pixi.toml (HEW-ADR-0004).
+dependencies = ["hewnity-contracts"]
+
+[tool.uv.sources]
+hewnity-contracts = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hewnity_provider_ros2"]
+
+# Type-checked under pixi, where rclpy exists: `just ros-types`. The root configuration
+# excludes this package, because the uv environment has no ROS 2.
+#
+# Strict wherever the code does not touch ROS types. `_ros.py` and the tests are checked in
+# standard mode: ROS message classes are generated without type information, so every
+# field of a message is unknown to the checker, and strict mode would report each use.
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+strict = [
+    "src/hewnity_provider_ros2/__init__.py",
+    "src/hewnity_provider_ros2/config.py",
+    "src/hewnity_provider_ros2/mock.py",
+    "src/hewnity_provider_ros2/provider.py",
+    "src/hewnity_provider_ros2/trajectory.py",
+]

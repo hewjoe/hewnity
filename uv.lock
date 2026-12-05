@@ -5,6 +5,7 @@ requires-python = "==3.12.*"
 [manifest]
 members = [
     "hewnity-contracts",
+    "hewnity-provider-ros2",
     "hewnity-testkit",
     "hewnity-workspace",
 ]
@@ -37,6 +38,17 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "pydantic", specifier = ">=2.9,<3" }]
+
+[[package]]
+name = "hewnity-provider-ros2"
+version = "0.1.0"
+source = { editable = "packages/provider-ros2" }
+dependencies = [
+    { name = "hewnity-contracts" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "hewnity-contracts", editable = "packages/contracts" }]
 
 [[package]]
 name = "hewnity-testkit"
